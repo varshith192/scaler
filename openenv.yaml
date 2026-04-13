@@ -1,0 +1,32 @@
+name: "Task Scheduler Environment"
+description: "An environment where an agent selects and executes system tasks based on priority to minimize delay and maximize reward."
+version: "1.0.0"
+
+# Specification of available actions
+actions:
+  type: "discrete"
+  description: "Select the index of the task to execute from the available tasks list."
+  range: [0, 5]
+
+# Specification of the state/observation returned by the environment
+observations:
+  type: "object"
+  properties:
+    tasks:
+      type: "list"
+      description: "List of pending tasks, each with a name and priority (1=High, 2=Medium, 3=Low)."
+    completed:
+      type: "list"
+      description: "List of tasks that have been successfully executed."
+    total_reward:
+      type: "float"
+      description: "The cumulative reward earned in the current session."
+
+# Difficulty configurations
+tasks:
+  - name: "easy"
+    count: 2
+  - name: "medium"
+    count: 3
+  - name: "hard"
+    count: 6
